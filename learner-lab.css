@@ -1,0 +1,53 @@
+#arabicLearningLab { max-width:1100px; margin:28px auto; padding:0 16px; }
+.lab-shell { overflow:hidden; border:1px solid #c9dfcf; border-radius:22px; background:linear-gradient(145deg,#f7fff9,#e9f5ed); box-shadow:0 12px 34px rgba(18,55,42,.09); color:#173a2b; }
+.lab-heading { padding:22px 22px 12px; }
+.lab-eyebrow { display:inline-block; padding:6px 10px; border-radius:999px; background:#dcefe1; color:#175237; font-size:10px; font-weight:900; letter-spacing:1.2px; }
+.lab-heading h2 { margin:10px 0 6px; color:#12372a; font-size:clamp(22px,4vw,30px); }
+.lab-heading p { margin:0; color:#53685b; font-size:13px; line-height:1.65; }
+.lab-app { padding:0 22px 22px; }
+.lab-loading { padding:18px; color:#52665a; }
+.lab-topline { display:flex; justify-content:space-between; align-items:center; gap:10px; margin:8px 0 12px; color:#476151; font-size:12px; font-weight:800; }
+.lab-progress { height:8px; overflow:hidden; border-radius:99px; background:#dce9df; }
+.lab-progress span { display:block; height:100%; width:0; border-radius:inherit; background:linear-gradient(90deg,#19834a,#b38b32); transition:width .25s ease; }
+.lab-task { margin-top:16px; padding:17px; border:1px solid #d6e5d9; border-radius:16px; background:#fff; }
+.lab-task-label { color:#8a6b2b; font-size:10px; font-weight:900; letter-spacing:1px; }
+.lab-task h3 { margin:7px 0 5px; color:#173a2b; font-size:18px; }
+.lab-meaning { margin:0 0 14px; color:#5b6b60; font-size:13px; line-height:1.5; }
+.lab-answer { min-height:62px; display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap; gap:8px; padding:10px; border:2px dashed #b7d0bd; border-radius:13px; background:#f6fbf7; direction:rtl; }
+.lab-answer:empty::before { content:"Tap the words below to build your sentence"; direction:ltr; color:#829188; font-size:12px; }
+.lab-bank { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin:13px 0 4px; direction:rtl; }
+.lab-word { min-height:42px; padding:8px 13px; border:1px solid #b8d2bf; border-radius:11px; background:#edf7ef; color:#16462f; font-family:inherit; font-size:19px; font-weight:800; cursor:pointer; }
+.lab-word:disabled { opacity:.3; cursor:default; }
+.lab-word.selected { background:#174c35; border-color:#174c35; color:#fff; }
+.lab-controls { display:flex; flex-wrap:wrap; gap:8px; margin-top:13px; }
+.lab-btn { min-height:40px; padding:9px 14px; border:0; border-radius:10px; background:#15583a; color:#fff; font-size:12px; font-weight:800; cursor:pointer; }
+.lab-btn.secondary { border:1px solid #cbdccf; background:#fff; color:#24533a; }
+.lab-btn:disabled { opacity:.45; cursor:not-allowed; }
+.lab-feedback { min-height:28px; margin:12px 0 0; padding:0; color:#53685b; font-size:13px; line-height:1.55; }
+.lab-feedback.good { color:#146438; font-weight:800; }
+.lab-feedback.try { color:#9a5c18; }
+.lab-reveal { display:none; margin-top:12px; padding:13px; border-radius:12px; background:#eff7f0; border:1px solid #d2e4d5; }
+.lab-reveal.show { display:block; }
+.lab-reveal-ar { direction:rtl; text-align:right; color:#174c35; font-family:serif; font-size:25px; line-height:1.9; }
+.lab-reveal p { margin:6px 0; color:#4f6255; font-size:12px; line-height:1.6; }
+.lab-finish { padding:20px; border-radius:15px; background:#fff; text-align:center; }
+.lab-finish strong { display:block; color:#15583a; font-size:22px; margin-bottom:7px; }
+.lab-finish p { color:#53685b; font-size:13px; line-height:1.6; }
+.dark .lab-shell { background:linear-gradient(145deg,#182d22,#203a2b); border-color:#385b43; color:#e6efe8; }
+.dark .lab-heading h2,.dark .lab-task h3 { color:#f0f5f1; }
+.dark .lab-heading p,.dark .lab-topline,.dark .lab-meaning,.dark .lab-feedback { color:#c2d1c5; }
+.dark .lab-task,.dark .lab-finish { background:#203629; border-color:#3b5943; }
+.dark .lab-answer { background:#17291f; border-color:#52765d; }
+.dark .lab-answer:empty::before { color:#a7b9aa; }
+.dark .lab-word { background:#294936; color:#f0f5f1; border-color:#4c6d55; }
+.dark .lab-word.selected,.dark .lab-btn { background:#d2b66f; color:#17291f; border-color:#d2b66f; }
+.dark .lab-btn.secondary { background:#253d2d; color:#e9f1ea; border-color:#506b56; }
+.dark .lab-reveal { background:#253d2d; border-color:#49654f; }
+.dark .lab-reveal-ar { color:#f0d994; }
+.dark .lab-reveal p { color:#d0ddd2; }
+@media(max-width:560px) {
+  .lab-heading { padding:18px 16px 10px; }
+  .lab-app { padding:0 14px 16px; }
+  .lab-task { padding:13px; }
+  .lab-word { min-height:40px; padding:7px 10px; font-size:18px; }
+}
