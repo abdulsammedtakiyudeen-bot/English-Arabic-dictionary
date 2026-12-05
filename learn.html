@@ -18,17 +18,22 @@
   <style>
     .feature-card.course-feature{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;text-align:left;text-decoration:none;color:inherit;font:inherit;cursor:pointer}
     .course-feature .feature-icon{font-size:1.6rem}
-    .premium-promo{margin:24px 0;padding:24px;border-radius:20px;background:linear-gradient(135deg,#12372a,#245c43);color:#fff;box-shadow:0 10px 28px rgba(18,55,42,.18)}
-    .premium-promo[hidden]{display:none!important}
-    .premium-promo .promo-label{display:inline-block;padding:6px 10px;margin-bottom:12px;border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:.75rem;letter-spacing:.08em}
-    .premium-promo h2{margin:0 0 10px;font-size:clamp(1.35rem,5vw,2rem);color:#fff}
-    .premium-promo p{line-height:1.7;margin:8px 0 14px;color:#edf6ef}
-    .premium-promo ul{padding-left:22px;line-height:1.9;margin:12px 0 20px}
-    .premium-promo .promo-prices{font-weight:700;color:#f5df9b}
-    .premium-promo .promo-button{display:inline-block;padding:12px 18px;border-radius:12px;background:#f5df9b;color:#12372a;text-decoration:none;font-weight:800}
-    .premium-promo .promo-button:hover{opacity:.92}
-    .premium-promo .promo-button:focus-visible{outline:3px solid #fff;outline-offset:4px}
-    .premium-promo .promo-note{font-size:.82rem;margin-bottom:0}
+    .promo-panels{max-width:1100px;margin:22px auto;padding:0 16px;display:grid;gap:14px}
+    .promo-panel{position:relative;display:flex;align-items:center;gap:18px;min-width:0;padding:18px 20px;border:2px solid #e5c84f;border-radius:22px;background:linear-gradient(115deg,#003d25,#075b35);color:#fff;box-shadow:0 8px 22px rgba(0,35,20,.16)}
+    .promo-panel[hidden]{display:none!important}
+    .promo-panel.support-panel{border-color:#a9e58d;background:linear-gradient(115deg,#06432c,#075b35)}
+    .promo-symbol{flex:0 0 94px;display:grid;place-items:center;min-height:92px;border-right:2px solid #e5c84f;color:#ffd52f;font-size:3.4rem;line-height:1}
+    .support-panel .promo-symbol{border-color:#a9e58d;color:#fff;font-size:3rem}
+    .promo-copy{flex:1;min-width:0}
+    .promo-copy h2{margin:0 0 5px;color:#ffdb36;font-size:clamp(1.2rem,4vw,1.8rem)}
+    .support-panel .promo-copy h2{color:#fff}
+    .promo-copy p{margin:4px 0;color:#f3fff6;line-height:1.5}
+    .promo-copy .promo-price{font-size:1.25rem;font-weight:900;color:#ffdb36}
+    .promo-copy .promo-note{font-size:.82rem;font-style:italic}
+    .promo-action{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 17px;border-radius:16px;background:linear-gradient(#ffdf35,#ffb900);color:#101b12;text-decoration:none;font-weight:900;white-space:nowrap}
+    .support-panel .promo-action{background:linear-gradient(#ffdf35,#ffb900)}
+    .promo-action:focus-visible{outline:3px solid #fff;outline-offset:4px}
+    @media(max-width:620px){.promo-panel{gap:12px;padding:14px;border-radius:18px;flex-wrap:wrap}.promo-symbol{flex-basis:62px;min-height:68px;font-size:2.5rem}.support-panel .promo-symbol{font-size:2.3rem}.promo-copy{flex:1 1 calc(100% - 80px)}.promo-action{margin-left:74px;flex:1 1 auto;padding:11px 12px}.promo-copy .promo-price{font-size:1.1rem}}
     .video-learning-launch{max-width:1100px;margin:18px auto;padding:0 16px}
     .video-learning-launch .video-launch-card{display:block;text-decoration:none;color:inherit;overflow:hidden}
     .video-learning-launch .video-launch-banner{display:block;width:100%;height:auto;max-height:260px;object-fit:cover;border-radius:14px}
@@ -66,15 +71,25 @@
       <strong>Open resource library →</strong>
     </a>
   </section>
-  <section id="premiumPromo" class="premium-promo" aria-labelledby="premiumPromoTitle" hidden>
-    <span class="promo-label">⭐ PREMIUM MEMBERSHIP</span>
-    <h2 id="premiumPromoTitle">Take Your Arabic Further</h2>
-    <p>Ready to move beyond the basics? Explore structured Arabic courses, video lessons, examinations, certificates, and learning books.</p>
-    <ul><li>🎓 Structured Arabic courses</li><li>🎥 Arabic video lessons</li><li>📝 Course examinations</li><li>📈 Track your learning progress</li><li>🏆 Earn your Arabic learning certificate</li><li>📚 Access Arabic learning books</li></ul>
-    <p class="promo-prices">GH₵15 once · Lifetime Premium</p>
-    <a class="promo-button" href="./premium.html">Explore Premium Plans →</a>
-    <a class="promo-button" href="./support.html" style="margin-left:8px;background:#fff;color:#12372a">Support the website</a>
-    <p class="promo-note">One payment. No subscription or renewal. Support contributions are separate.</p>
+  <section id="promoPanels" class="promo-panels" aria-label="Lifetime access and website support">
+    <article id="lifetimePromo" class="promo-panel" aria-labelledby="lifetimePromoTitle">
+      <div class="promo-symbol" aria-hidden="true">∞</div>
+      <div class="promo-copy">
+        <h2 id="lifetimePromoTitle">Lifetime Access</h2>
+        <p>Get lifetime access for just</p>
+        <p class="promo-price">GH₵15 only!</p>
+        <p class="promo-note">One-time payment. No subscription.</p>
+      </div>
+      <a class="promo-action" href="./premium.html">🛒 Get It Now</a>
+    </article>
+    <article class="promo-panel support-panel" aria-labelledby="supportPromoTitle">
+      <div class="promo-symbol" aria-hidden="true">♡</div>
+      <div class="promo-copy">
+        <h2 id="supportPromoTitle">Support the Website</h2>
+        <p>Help us improve and keep Arabic learning free for everyone.</p>
+      </div>
+      <a class="promo-action" href="./support.html">★ Support</a>
+    </article>
   </section>
   <section class="quick-stats" aria-label="Your learning progress">
     <div><span class="stat-icon">☆</span><strong id="favCount">0</strong><small>Saved words</small></div>
