@@ -16,7 +16,7 @@ async function initSupabase(){
  try{
  client=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY,{auth:{storage:window.localStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  const {data,error}=await client.auth.getUser();if(error)throw error;user=data.user||null;
- if(user){const {data:p,error:pe}=await client.from("profiles").select("membership,premium_until").eq("id",user.id).maybeSingle();if(!pe&&p){const expiry=p.premium_until?new Date(p.premium_until):null;premium=String(p.membership||"").toLowerCase()==="premium"&&!!expiry&&expiry>Date.now();}
+ if(user){const {data:p,error:pe}=await client.from("profiles").select("membership,premium_until,premium_lifetime").eq("id",user.id).maybeSingle();if(!pe&&p){const expiry=p.premium_until?new Date(p.premium_until):null;premium=String(p.membership||"").toLowerCase()==="premium"&&(p.premium_lifetime===true||!!expiry&&expiry>Date.now());}
  await loadCloudProgress();}
  }catch(e){console.warn("Conversation Academy account status:",e);$("accountNotice").textContent="Could not verify account membership right now. Premium lessons remain locked until membership can be confirmed.";}
  progress();

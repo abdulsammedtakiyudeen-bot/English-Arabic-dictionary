@@ -89,7 +89,7 @@
   (async()=>{
     try{
       const client=window.supabase?.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
-      if(client){const {data:{user}}=await client.auth.getUser();if(user){const {data}=await client.from("profiles").select("membership,premium_until").eq("id",user.id).maybeSingle();premium=!!data&&data.membership==="premium"&&Date.parse(data.premium_until)>Date.now()}}
+      if(client){const {data:{user}}=await client.auth.getUser();if(user){const {data}=await client.from("profiles").select("membership,premium_until,premium_lifetime").eq("id",user.id).maybeSingle();premium=!!data&&data.membership==="premium"&&(data.premium_lifetime===true||(data.premium_until&&Date.parse(data.premium_until)>Date.now()))}}
     }catch(e){/* keep free lessons usable if membership lookup fails */}
     render();
   })();

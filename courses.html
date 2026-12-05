@@ -307,7 +307,7 @@
 
       const profileResult = await client
         .from("profiles")
-        .select("membership,premium_until")
+        .select("membership,premium_until,premium_lifetime")
         .eq("id",user.id)
         .maybeSingle();
 
@@ -321,10 +321,8 @@
         ? Date.parse(profile.premium_until)
         : NaN;
 
-      const active = profile &&
-        profile.membership === "premium" &&
-        Number.isFinite(expiry) &&
-        expiry > Date.now();
+      const active = profile && profile.membership === "premium" &&
+        (profile.premium_lifetime === true || (Number.isFinite(expiry) && expiry > Date.now()));
 
       if(!active) {
         showMessage(

@@ -171,7 +171,7 @@ let profileResult;
 try {
   profileResult = await withTimeout(
     client.from('profiles')
-      .select('email,display_name,membership,premium_until,created_at')
+      .select('email,display_name,membership,premium_until,premium_lifetime,created_at')
       .eq('id', user.id)
       .maybeSingle(),
     12000,
@@ -232,10 +232,8 @@ const expiry = profile.premium_until
   : null;
 
 const validExpiry = expiry && !Number.isNaN(expiry.getTime());
-const premiumActive =
-  membership === 'premium' &&
-  validExpiry &&
-  expiry.getTime() > Date.now();
+const premiumActive = membership === 'premium' &&
+  (profile.premium_lifetime === true || (validExpiry && expiry.getTime() > Date.now()));
 
 const title = $('membershipTitle');
 const message = $('membershipMessage');
@@ -249,20 +247,19 @@ premiumLink.hidden = false;
 let membershipLabel;
 
 if (premiumActive) {
-  membershipLabel = 'Premium — Active';
-  title.textContent = '⭐ Premium Active';
-  message.textContent =
-    'Your account currently has an active Premium membership.';
-  expiryDetails.textContent =
-    'Membership expires: ' + expiry.toLocaleDateString();
-  expiryDetails.hidden = false;
-  premiumLink.textContent = 'View Premium Plans';
-} else if (membership === 'premium' && !validExpiry) {
+  membershipLabel = profile.premium_lifetime ? 'Premium — Lifetime' : 'Premium — Active';
+  title.textContent = profile.premium_lifetime ? '⭐ Lifetime Premium Active' : '⭐ Premium Active';
+  message.textContent = profile.premium_lifetime ? 'Your account has permanent Lifetime Premium access.' : 'Your account currently has an active Premium membership.';
+  if (!profile.premium_lifetime) {
+    expiryDetails.textContent = 'Membership expires: ' + expiry.toLocaleDateString();
+    expiryDetails.hidden = false;
+  }
+  premiumLink.textContent = 'View Premium Details';
+} else if (membership === 'premium' && !validExpiry && profile.premium_lifetime !== true) {
   membershipLabel = 'Premium — Needs checking';
   title.textContent = 'Premium Status Needs Checking';
-  message.textContent =
-    'Your profile says Premium, but its expiry date is missing or invalid. Please contact support to check your membership.';
-  premiumLink.textContent = 'View Premium Plans';
+  message.textContent = 'Your Premium expiry information needs checking. Please contact support.';
+  premiumLink.textContent = 'View Premium Details';
 } else if (
   membership === 'premium' &&
   validExpiry &&

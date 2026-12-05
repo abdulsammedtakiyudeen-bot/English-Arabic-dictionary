@@ -60,9 +60,9 @@ document.getElementById('year').textContent = new Date().getFullYear();
   const c=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY,{auth:{storage:window.localStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   const {data:{session}}=await c.auth.getSession();
   if(!session){title.textContent='Free learning space';msg.textContent='Sign in to check your membership and saved learning progress.';action.textContent='Sign in';action.href='./login.html';return;}
-  const {data:p,error}=await c.from('profiles').select('membership,premium_until').eq('id',session.user.id).maybeSingle();
+  const {data:p,error}=await c.from('profiles').select('membership,premium_until,premium_lifetime').eq('id',session.user.id).maybeSingle();
   if(error) throw error;
-  const active=String(p?.membership||'free').toLowerCase()==='premium' && p?.premium_until && new Date(p.premium_until).getTime()>Date.now();
+  const active=String(p?.membership||'free').toLowerCase()==='premium' && (p?.premium_lifetime===true || (p?.premium_until && new Date(p.premium_until).getTime()>Date.now()));
   title.textContent=active?'Premium membership active':'Free membership';
   msg.textContent=active?'Your Premium membership is active. Explore the learning pathways below.':'You can explore the available learning pathways and view Premium plans for additional access.';
   action.textContent=active?'Membership details':'Explore Premium plans';

@@ -23,7 +23,7 @@
       eligibleForAds = true;
     } else {
       const profileResult = await client.from("profiles")
-        .select("membership,premium_until")
+        .select("membership,premium_until,premium_lifetime")
         .eq("id", user.id)
         .maybeSingle();
       if (profileResult.error || !profileResult.data) return;
@@ -32,7 +32,7 @@
       const expiry = profileResult.data.premium_until
         ? new Date(profileResult.data.premium_until).getTime()
         : 0;
-      const activePremium = membership === "premium" && Number.isFinite(expiry) && expiry > Date.now();
+      const activePremium = membership === "premium" && (profileResult.data.premium_lifetime === true || (Number.isFinite(expiry) && expiry > Date.now()));
       eligibleForAds = !activePremium;
     }
   } catch (error) {

@@ -15,11 +15,11 @@ try{
  async function updatePromotion(){
   const {data:{user},error:authError}=await client.auth.getUser();
   if(authError||!user){banner.hidden=false;setAdVisibility(false);return;}
-  const {data:profile,error}=await client.from('profiles').select('membership,premium_until').eq('id',user.id).maybeSingle();
+  const {data:profile,error}=await client.from('profiles').select('membership,premium_until,premium_lifetime').eq('id',user.id).maybeSingle();
   if(error||!profile){banner.hidden=true;return;}
   const membership=String(profile.membership||'free').toLowerCase();
   const expiry=profile.premium_until?new Date(profile.premium_until):null;
-  const activePremium=membership==='premium'&&expiry&&!Number.isNaN(expiry.getTime())&&expiry.getTime()>Date.now();
+  const activePremium=membership==='premium'&&(profile.premium_lifetime===true||(expiry&&!Number.isNaN(expiry.getTime())&&expiry.getTime()>Date.now()));
   banner.hidden=Boolean(activePremium);
   setAdVisibility(Boolean(activePremium));
  }
