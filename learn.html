@@ -43,6 +43,188 @@
   </style>
 </head>
 <body>
+  
+<!-- ARABIC LEARNING: TOP INSTALL BAR -->
+<style>
+  #ald-install-bar {
+    position: sticky;
+    top: 0;
+    z-index: 999999;
+    width: 100%;
+    box-sizing: border-box;
+    display: none;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: #f7fff9;
+    border-bottom: 2px solid #d6eadc;
+    box-shadow: 0 3px 12px rgba(0,0,0,.16);
+    font-family: Arial, sans-serif;
+  }
+
+  #ald-install-bar .ald-app-logo {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #064b32;
+    color: #ffe9a4;
+    font-size: 27px;
+    font-weight: bold;
+  }
+
+  #ald-install-bar .ald-install-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  #ald-install-bar .ald-install-title {
+    color: #12372a;
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  #ald-install-bar .ald-install-description {
+    color: #53645a;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  #ald-install-button {
+    background: #087c3d;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 14px;
+    font-weight: bold;
+    font-size: 12px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  #ald-install-close {
+    background: transparent;
+    color: #294437;
+    border: none;
+    font-size: 24px;
+    padding: 5px;
+    cursor: pointer;
+  }
+
+  @media (max-width: 380px) {
+    #ald-install-bar {
+      gap: 7px;
+      padding: 9px 7px;
+    }
+
+    #ald-install-bar .ald-app-logo {
+      width: 36px;
+      height: 36px;
+      font-size: 23px;
+    }
+
+    #ald-install-bar .ald-install-title {
+      font-size: 12px;
+    }
+
+    #ald-install-bar .ald-install-description {
+      font-size: 10px;
+    }
+
+    #ald-install-button {
+      padding: 10px 9px;
+      font-size: 11px;
+    }
+  }
+</style>
+
+<div id="ald-install-bar">
+  <div class="ald-app-logo">ب</div>
+
+  <div class="ald-install-info">
+    <div class="ald-install-title">
+      Install Arabic Learning
+    </div>
+    <div class="ald-install-description">
+      Get a better experience with our app.
+    </div>
+  </div>
+
+  <button id="ald-install-button">
+    ↓ Install
+  </button>
+
+  <button id="ald-install-close" aria-label="Close">
+    ×
+  </button>
+</div>
+
+<script>
+(function () {
+  const bar = document.getElementById("ald-install-bar");
+  const installButton = document.getElementById("ald-install-button");
+  const closeButton = document.getElementById("ald-install-close");
+
+  const dismissedKey = "ald_install_bar_dismissed";
+  const installedKey = "ald_app_installed";
+
+  let installPrompt = null;
+
+  function isInstalled() {
+    return (
+      window.matchMedia("(display-mode: standalone)").matches ||
+      navigator.standalone === true ||
+      localStorage.getItem(installedKey) === "yes"
+    );
+  }
+
+  function hideBar() {
+    bar.style.display = "none";
+  }
+
+  if (isInstalled() ||
+      localStorage.getItem(dismissedKey) === "yes") {
+    hideBar();
+    return;
+  }
+
+  window.addEventListener("beforeinstallprompt", function(event) {
+    event.preventDefault();
+    installPrompt = event;
+    bar.style.display = "flex";
+  });
+
+  installButton.addEventListener("click", async function() {
+    if (!installPrompt) return;
+
+    installPrompt.prompt();
+
+    const result = await installPrompt.userChoice;
+    installPrompt = null;
+
+    if (result.outcome === "accepted") {
+      localStorage.setItem(installedKey, "yes");
+      hideBar();
+    } else {
+      hideBar();
+    }
+  });
+
+  closeButton.addEventListener("click", function() {
+    localStorage.setItem(dismissedKey, "yes");
+    hideBar();
+  });
+
+  window.addEventListener("appinstalled", function() {
+    localStorage.setItem(installedKey, "yes");
+    hideBar();
+  });
+})();
+</script>
+  
 <header class="topbar">
   <a class="brand" href="./index.html" aria-label="Islamic Arabic Learning Dictionary home">
     <span class="brand-mark" aria-hidden="true">بِ</span>
