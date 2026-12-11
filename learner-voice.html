@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12372a">
+<meta name="description" content="Share your ideas, feedback and feature suggestions to help improve Islamic Arabic Learning Dictionary.">
+<title>Learner Voice | Islamic Arabic Learning Dictionary</title>
+<link rel="icon" type="image/svg+xml" href="./icon.svg"><link rel="stylesheet" href="./style.css">
+<style>
+:root{--lv-green:#12372a;--lv-green2:#1d503c;--lv-gold:#d8b66a;--lv-paper:#f5f7f3}
+*{box-sizing:border-box}body{background:var(--lv-paper)}
+.lv-wrap{width:min(900px,calc(100% - 28px));margin:28px auto 70px}
+.lv-hero{position:relative;overflow:hidden;padding:clamp(25px,6vw,48px);border-radius:26px;background:linear-gradient(125deg,#103b2b,#1e6042);color:#fff;box-shadow:0 18px 45px #12372a20}
+.lv-hero:after{content:"بِ";position:absolute;right:20px;bottom:-48px;font-size:190px;font-weight:900;color:#ffffff0c;pointer-events:none}
+.lv-kicker{font-size:.75rem;letter-spacing:.16em;font-weight:850;color:#f2d58e}
+.lv-hero h1{font-size:clamp(2rem,7vw,3.25rem);line-height:1.08;margin:12px 0;color:#fff}
+.lv-hero p{max-width:620px;line-height:1.7;color:#edf7ef;margin:0}
+.lv-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.lv-tags span{border:1px solid #ffffff55;background:#ffffff12;border-radius:99px;padding:7px 11px;font-size:.8rem}
+.lv-card{margin-top:20px;background:#fff;border:1px solid #e0e9e1;border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 12px 35px #173b2810}
+.lv-card h2{margin:0 0 7px;color:var(--lv-green);font-size:1.45rem}.lv-muted{color:#65756b;line-height:1.6}
+.lv-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.lv-choice{display:flex;gap:11px;align-items:center;border:1.5px solid #dce7dd;border-radius:15px;padding:13px;background:#fff;cursor:pointer;min-height:68px;transition:.18s}
+.lv-choice:has(input:checked){border-color:#1c7047;background:#eff8f0;box-shadow:0 0 0 2px #1c70471a}
+.lv-choice input{accent-color:#17643d;width:18px;height:18px;flex:none}.lv-choice span{font-weight:750;color:#21382b}
+.lv-field{display:block;margin:16px 0}.lv-field>span{display:block;font-weight:750;color:#203b2c;margin-bottom:7px}
+.lv-field input,.lv-field textarea{width:100%;border:1.5px solid #d5e0d7;border-radius:13px;padding:14px 15px;font:inherit;color:#17251e;background:#fff}
+.lv-field textarea{min-height:150px;resize:vertical;line-height:1.55}
+.lv-field input:focus,.lv-field textarea:focus{outline:3px solid #d8b66a55;border-color:#1b6741}
+.lv-help{font-size:.83rem;color:#718076;line-height:1.55}
+.lv-submit{width:100%;border:0;border-radius:14px;background:linear-gradient(110deg,#145b39,#20734a);color:#fff;font:inherit;font-weight:850;padding:15px 18px;cursor:pointer;box-shadow:0 8px 18px #145b3928}
+.lv-submit:disabled{opacity:.65;cursor:wait}.lv-status{display:none;margin-top:14px;padding:14px;border-radius:12px;line-height:1.55}
+.lv-status.show{display:block}.lv-status.ok{background:#eaf7ed;color:#175b32}.lv-status.bad{background:#fff0ed;color:#8d2b20}
+.lv-privacy{font-size:.82rem;color:#68776e;line-height:1.65;margin:15px 0 0}
+.lv-honey{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.lv-back{display:inline-block;margin:0 0 14px;color:#1d503c;font-weight:750;text-decoration:none}
+@media(max-width:580px){.lv-grid{grid-template-columns:1fr}.lv-wrap{margin-top:16px}.lv-hero{border-radius:20px}}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="./index.html" aria-label="Islamic Arabic Learning Dictionary home"><span class="brand-mark" aria-hidden="true">بِ</span><span><strong>Arabic Learning</strong><small>Islamic Arabic Learning Dictionary</small></span></a></header>
+<main class="lv-wrap">
+<a class="lv-back" href="./index.html">← Back to learning</a>
+<section class="lv-hero"><div class="lv-kicker">THE VOICE OF OUR LEARNERS</div><h1>Learner Voice</h1>
+<p>Your ideas can make a difference. Tell us what is working, what needs improvement, or which new features would make your Arabic-learning journey better.</p>
+<div class="lv-tags"><span>💡 New ideas</span><span>🛠️ Improvements</span><span>💬 Honest feedback</span></div></section>
+<section class="lv-card"><h2>Share your voice</h2><p class="lv-muted">Choose the topic that best describes your message. We read every submission.</p>
+<form id="learnerVoiceForm">
+<div class="lv-grid" role="radiogroup" aria-label="Feedback topic">
+<label class="lv-choice"><input type="radio" name="category" value="Feature suggestion" checked><span>💡 Suggest a feature</span></label>
+<label class="lv-choice"><input type="radio" name="category" value="Website improvement"><span>🛠️ Improve the website</span></label>
+<label class="lv-choice"><input type="radio" name="category" value="Learning experience"><span>📚 Learning experience</span></label>
+<label class="lv-choice"><input type="radio" name="category" value="Problem or complaint"><span>⚠️ Report a problem</span></label>
+<label class="lv-choice"><input type="radio" name="category" value="General opinion"><span>💬 Share an opinion</span></label>
+<label class="lv-choice"><input type="radio" name="category" value="Appreciation"><span>🌟 Appreciation</span></label>
+</div>
+<label class="lv-field"><span>Your name</span><input name="name" type="text" maxlength="80" autocomplete="name" placeholder="Enter your name" required></label>
+<label class="lv-field"><span>Your email address</span><input name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required><small class="lv-help">We use this only to identify your message and reply to you if needed.</small></label>
+<label class="lv-field"><span>Your message or idea</span><textarea name="message" minlength="10" maxlength="4000" placeholder="What should we add, improve or change? Please share as much detail as you like." required></textarea><small class="lv-help">Please do not include passwords, payment details or other private information.</small></label>
+<label class="lv-honey" aria-hidden="true">Leave this field empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+<button class="lv-submit" id="lvSubmit" type="submit">Send my feedback <span aria-hidden="true">→</span></button>
+<div id="lvStatus" class="lv-status" role="status" aria-live="polite"></div>
+<p class="lv-privacy">By submitting, you agree that your message and contact details may be used by the website team to review your feedback and respond. Your message is not displayed publicly.</p>
+</form></section>
+<section class="lv-card"><h2>What happens next?</h2><p class="lv-muted">Your feedback is sent privately to the website team. We can review suggestions, plan improvements and reply to you by email. We may also share general progress on ideas that have been implemented, without publishing your private details.</p></section>
+</main>
+<footer><p>© <span id="year">2026</span> Dev. Takiyudeen · <a href="./about.html">About</a> · <a href="./contact.html">Contact</a> · <a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a></p></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./config.js"></script>
+<script>
+(()=> {
+ const form=document.getElementById('learnerVoiceForm'),button=document.getElementById('lvSubmit'),status=document.getElementById('lvStatus');
+ const show=(message,ok)=>{status.textContent=message;status.className='lv-status show '+(ok?'ok':'bad');};
+ if(!window.supabase||!window.SUPABASE_URL||!window.SUPABASE_PUBLISHABLE_KEY){show('The feedback service is temporarily unavailable. Please try again later.',false);button.disabled=true;return;}
+ const client=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();if(button.disabled)return;
+  const data=new FormData(form),payload={name:String(data.get('name')||'').trim(),email:String(data.get('email')||'').trim(),category:String(data.get('category')||'General opinion'),message:String(data.get('message')||'').trim(),website:String(data.get('website')||'')};
+  if(payload.website)return;
+  if(payload.name.length<2||payload.message.length<10||payload.message.length>4000){show('Please enter your name and a message between 10 and 4,000 characters.',false);return;}
+  if(!/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(payload.email)){show('Please enter a valid email address.',false);return;}
+  button.disabled=true;button.textContent='Sending your feedback…';
+  try{
+   const {data:result,error}=await client.functions.invoke('learner-voice',{body:payload});
+   if(error)throw new Error(error.message||'The message could not be sent.');
+   if(result?.error)throw new Error(result.error);
+   form.reset();show('Thank you! Your feedback has been sent to the website team. We appreciate you helping us improve Arabic learning.',true);
+  }catch(error){show('We could not send your feedback right now. '+(error.message||'Please try again later.'),false);}
+  finally{button.disabled=false;button.innerHTML='Send my feedback <span aria-hidden="true">→</span>';}
+ });
+})();
+</script></body></html>

@@ -1,0 +1,47 @@
+LEARNER VOICE — INSTALLATION PACK
+
+This pack adds a responsive feedback page and the secure backend source.
+It does NOT change your existing payment, authentication, lesson, or AdSense files.
+
+FILES TO UPLOAD
+1. learner-voice.html -> repository root
+2. supabase/sql/learner-voice-setup.sql -> create this folder path if needed
+3. supabase/functions/learner-voice/index.ts -> create this folder path if needed
+
+STEP 1 — CREATE THE DATABASE TABLE
+Open Supabase project ivnxhisezpxamutweifl -> SQL Editor -> New query.
+Paste the complete contents of supabase/sql/learner-voice-setup.sql and run it.
+The table is private; public visitors cannot read feedback.
+
+STEP 2 — CREATE THE EDGE FUNCTION
+In Supabase -> Edge Functions, create a function named learner-voice.
+Paste the contents of supabase/functions/learner-voice/index.ts and deploy it.
+Keep JWT verification enabled. The page invokes it using your existing publishable key.
+
+STEP 3 — ADD EMAIL SECRETS
+In Supabase -> Edge Functions -> Secrets, add:
+RESEND_API_KEY = your Resend API key
+LEARNER_VOICE_TO_EMAIL = theyoungdaee@gmail.com
+LEARNER_VOICE_FROM_EMAIL = onboarding@resend.dev (testing only; for production use a sender address on a domain verified in Resend)
+
+The existing contact page lists theyoungdaee@gmail.com. Change LEARNER_VOICE_TO_EMAIL if you want a different inbox.
+Resend may restrict test sending to a verified recipient until you verify your sending domain.
+Do not put any API key or service-role key in learner-voice.html or config.js.
+
+STEP 4 — ADD THE HOMEPAGE LINK
+In learn.html footer, add this link alongside About/Contact/Privacy:
+<a href="./learner-voice.html">Learner Voice</a>
+
+STEP 5 — ADD TO SITEMAP
+Inside sitemap.xml, before </urlset>, add:
+<url><loc>https://arabiclearningdictionary.com/learner-voice.html</loc></url>
+
+STEP 6 — TEST
+Open https://arabiclearningdictionary.com/learner-voice.html
+Submit a test message. Confirm it appears in Supabase Table Editor -> learner_feedback and arrives in the inbox.
+Because the email uses Reply-To set to the learner's address, you can press Reply in your inbox.
+
+IMPORTANT
+The GitHub integration did not permit direct repository writes in this session, so this pack has not been deployed.
+The page will not send messages until the SQL table, Edge Function and email secrets are configured.
+The Edge Function stores feedback privately and sends the notification email. If email delivery fails after saving, it reports that clearly.
