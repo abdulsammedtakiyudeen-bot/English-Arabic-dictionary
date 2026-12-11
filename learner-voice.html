@@ -76,7 +76,7 @@
   const data=new FormData(form),payload={name:String(data.get('name')||'').trim(),email:String(data.get('email')||'').trim(),category:String(data.get('category')||'General opinion'),message:String(data.get('message')||'').trim(),website:String(data.get('website')||'')};
   if(payload.website)return;
   if(payload.name.length<2||payload.message.length<10||payload.message.length>4000){show('Please enter your name and a message between 10 and 4,000 characters.',false);return;}
-  if(!/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(payload.email)){show('Please enter a valid email address.',false);return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)){show('Please enter a valid email address.',false);return;}
   button.disabled=true;button.textContent='Sending your feedback…';
   try{
    const {data:result,error}=await client.functions.invoke('learner-voice',{body:payload});
