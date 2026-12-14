@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12372a">
+<meta name="description" content="Join the Arabic Learning Academy: a scheduled Modern Standard Arabic video programme with lessons, vocabulary, practice and revision.">
+<title>Arabic Learning Academy | Islamic Arabic Learning Dictionary</title>
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./arabic-academy.css">
+</head>
+<body class="ald-academy-page">
+<header class="topbar">
+  <a class="brand" href="./learn.html"><span class="brand-mark">بِ</span><span><strong>Arabic Learning</strong><small>Islamic Arabic Learning Dictionary</small></span></a>
+  <a class="academy-back" href="./learn.html">← Home</a>
+</header>
+<main class="aa-wrap">
+  <section class="aa-hero">
+    <div class="aa-hero-art" role="img" aria-label="Arabic classroom and learning books"></div>
+    <div class="aa-hero-content">
+      <p class="eyebrow">SEMESTER ONE · MODERN STANDARD ARABIC</p>
+      <h1>Arabic Learning Academy</h1>
+      <p>A guided learning journey built from carefully selected Arabic video lessons. Watch, understand, practise and return to every released lesson whenever you need to revise.</p>
+      <div class="aa-hero-pills"><span>20 structured lessons</span><span>3 weekly release days</span><span>Permanent revision access</span></div>
+    </div>
+  </section>
+
+  <section class="aa-intro-grid" aria-label="How the Academy works">
+    <article><span>01</span><h2>Watch</h2><p>Study selected YouTube lessons in an organised learning sequence.</p></article>
+    <article><span>02</span><h2>Understand</h2><p>Use the lesson focus and key vocabulary to follow the main ideas.</p></article>
+    <article><span>03</span><h2>Practise</h2><p>Complete a short activity and mark your lesson as studied.</p></article>
+    <article><span>04</span><h2>Revise</h2><p>Return to every lesson after it has been released. It will not lock again.</p></article>
+  </section>
+
+  <section class="aa-schedule-panel">
+    <div><p class="eyebrow">ACADEMIC RELEASE SCHEDULE</p><h2>Three lesson days each week</h2><p>New lessons are released on Saturday, Sunday and Wednesday. Lessons 01–03 are available at launch. Lessons 04–20 open individually on their published dates.</p></div>
+    <div class="aa-days"><span>Saturday</span><span>Sunday</span><span>Wednesday</span></div>
+  </section>
+
+  <section class="aa-progress-panel">
+    <div class="aa-progress-heading"><div><p class="eyebrow">YOUR SEMESTER</p><h2>Learning progress</h2></div><strong id="aaProgressLabel">0 of 20 studied</strong></div>
+    <div class="aa-progress-track"><span id="aaProgressBar"></span></div>
+    <p id="aaProgressHint">Your completed lessons are saved on this device.</p>
+  </section>
+
+  <section class="aa-lessons-section">
+    <div class="aa-section-heading"><div><p class="eyebrow">SEMESTER ONE CURRICULUM</p><h2>Explore your lessons</h2><p>Released lessons remain open for revision at any time.</p></div><span class="aa-count">20 LESSONS</span></div>
+    <div class="aa-filter-row" role="group" aria-label="Filter lessons">
+      <button type="button" class="active" data-filter="all">All</button>
+      <button type="button" data-filter="available">Available</button>
+      <button type="button" data-filter="upcoming">Upcoming</button>
+      <button type="button" data-filter="completed">Studied</button>
+    </div>
+    <div id="aaLessonList" class="aa-lesson-list" aria-live="polite"></div>
+  </section>
+
+  <section class="aa-semester-end">
+    <p class="eyebrow">LOOKING AHEAD</p>
+    <h2>End of Semester One</h2>
+    <p>After the 20-lesson semester, learners will be guided to the next semester with a new sequence of topics and learning materials.</p>
+    <span>Next semester · New curriculum to be announced</span>
+  </section>
+  <p class="aa-source-note">Video lessons are hosted by their respective YouTube creators and embedded here for learning convenience. Several lessons follow the creator’s <a href="https://www.learningarabicwithangela.com/post/master-arabic-with-the-intermediate-conversation-course" target="_blank" rel="noopener noreferrer">Intermediate Arabic Conversation Course</a>. Islamic Arabic Learning Dictionary does not claim ownership of third-party videos.</p>
+</main>
+<nav class="bottom-nav" aria-label="Main navigation">
+  <a class="nav-item" href="./learn.html"><span>⌂</span>Home</a>
+  <a class="nav-item" href="./learn.html#words"><span>☾</span>Words</a>
+  <a class="nav-item" href="./learn.html#lessons"><span>▤</span>Lessons</a>
+  <a class="nav-item active" href="./arabic-academy.html"><span>🎓</span>Academy</a>
+  <a class="nav-item" href="./books.html"><span>📚</span>Books</a>
+  <a class="nav-item" href="./profile.html"><span>👤</span>Profile</a>
+  <a class="nav-item" href="./premium.html"><span>⭐</span>Premium</a>
+</nav>
+<script src="./arabic-academy.js" defer></script>
+</body>
+</html>

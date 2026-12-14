@@ -40,7 +40,36 @@
     .video-learning-launch .video-launch-copy{padding:14px}
     .video-learning-launch .video-launch-copy p{line-height:1.65}
     .feature-grid .green-feature-group{display:contents}
-  </style>
+  
+
+    /* Homepage editorial and paired learning cards */
+    .ald-welcome{max-width:1100px;margin:18px auto;padding:22px 18px;display:flex;align-items:center;gap:17px;border:1px solid rgba(216,182,106,.38);border-radius:22px;background:linear-gradient(115deg,#102d25,#173b30 58%,#0e2a24);color:#f7f5ed;box-shadow:0 12px 28px rgba(5,25,17,.14);overflow:hidden;position:relative}
+    .ald-welcome:after{content:"";position:absolute;width:210px;height:210px;border:1px solid rgba(216,182,106,.15);border-radius:50%;right:-75px;top:-105px;box-shadow:0 0 0 18px rgba(216,182,106,.035),0 0 0 38px rgba(216,182,106,.025)}
+    .ald-welcome-mark{flex:0 0 64px;height:64px;display:grid;place-items:center;border:1px solid #d8b66a;border-radius:19px;color:#e4c77f;font:700 34px Amiri,serif;background:rgba(255,255,255,.045)}
+    .ald-welcome-copy{min-width:0;position:relative;z-index:1}
+    .ald-welcome-copy .eyebrow{color:#e2c477;margin-bottom:5px}
+    .ald-welcome-copy h2{font-size:clamp(20px,4vw,28px);line-height:1.18;margin:0 0 7px;color:#fff}
+    .ald-welcome-copy>p:not(.eyebrow){font-size:13px;line-height:1.6;color:#d4e1d8;margin:0;max-width:760px}
+    .ald-welcome-points{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+    .ald-welcome-points span{font-size:10px;color:#f0d99b;border:1px solid rgba(216,182,106,.32);border-radius:99px;padding:6px 9px;background:#ffffff08}
+    .ald-learning-pair{max-width:1100px;margin:20px auto;padding:0 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .ald-program-card{min-width:0;display:flex;flex-direction:column;overflow:hidden;text-decoration:none;color:inherit;background:var(--card,#fff);border:1px solid var(--line,#dfe5df);border-radius:19px;box-shadow:var(--shadow,0 8px 24px #00000012);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+    .ald-program-card:hover{transform:translateY(-3px);border-color:#c8a95e;box-shadow:0 14px 30px #09251920}
+    .ald-program-card>img{display:block;width:100%;height:116px;object-fit:cover;object-position:center 48%}
+    .ald-program-copy{padding:13px 14px 15px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+    .ald-program-kicker{font-size:9px;letter-spacing:1.1px;font-weight:900;color:#a27b2e;margin-bottom:5px}
+    .ald-program-copy h2{font-size:clamp(15px,2.4vw,19px);line-height:1.2;margin:0 0 6px}
+    .ald-program-copy p{font-size:12px;line-height:1.55;color:var(--muted,#69766e);margin:0 0 12px;flex:1}
+    .ald-program-copy strong{font-size:12px;color:#21844b;display:flex;align-items:center;gap:8px}
+    .ald-program-copy strong span{font-size:17px;transition:transform .2s}
+    .ald-program-card:hover .ald-program-copy strong span{transform:translateX(4px)}
+    .ald-library-strip{max-width:1068px;margin:12px auto 22px;padding:14px 16px;display:flex;align-items:center;gap:13px;border:1px solid rgba(216,182,106,.35);border-radius:17px;background:linear-gradient(110deg,#15372c,#102b24);color:#fff}
+    .ald-library-icon{width:43px;height:43px;flex:0 0 43px;border-radius:13px;display:grid;place-items:center;background:#ffffff12;color:#e7c77b;font-size:25px}
+    .ald-library-copy{flex:1;min-width:0}.ald-library-copy .eyebrow{margin:0 0 3px;color:#e2c477}.ald-library-copy h2{font-size:15px;margin:0 0 3px;color:#fff}.ald-library-copy p:not(.eyebrow){font-size:11px;line-height:1.45;color:#d3e0d8;margin:0}
+    .ald-library-strip>a{flex:0 0 auto;padding:10px 12px;border-radius:11px;background:#e6c777;color:#1c3025;text-decoration:none;font-size:11px;font-weight:900}
+    @media(max-width:520px){.ald-welcome{margin:14px 14px;padding:16px 14px;gap:12px;border-radius:18px}.ald-welcome-mark{flex-basis:48px;height:48px;border-radius:14px;font-size:27px}.ald-welcome-copy h2{font-size:19px}.ald-welcome-copy>p:not(.eyebrow){font-size:11px}.ald-welcome-points{gap:5px}.ald-welcome-points span{font-size:9px;padding:5px 7px}.ald-learning-pair{gap:10px;padding:0 14px;margin:16px auto}.ald-program-card{border-radius:15px}.ald-program-card>img{height:88px}.ald-program-copy{padding:10px 10px 12px}.ald-program-kicker{font-size:8px;letter-spacing:.6px}.ald-program-copy h2{font-size:14px}.ald-program-copy p{font-size:10px;line-height:1.45;margin-bottom:9px}.ald-program-copy strong{font-size:10px}.ald-library-strip{margin:10px 14px 18px;padding:12px;gap:9px}.ald-library-icon{width:36px;height:36px;flex-basis:36px}.ald-library-copy h2{font-size:13px}.ald-library-copy p:not(.eyebrow){font-size:10px}.ald-library-strip>a{font-size:10px;padding:9px 10px}}
+    @media(max-width:360px){.ald-learning-pair{gap:8px}.ald-program-card>img{height:76px}.ald-program-copy{padding:9px}.ald-program-copy h2{font-size:12px}.ald-program-copy p{font-size:9px}.ald-program-copy strong{font-size:9px}.ald-library-strip{flex-wrap:wrap}.ald-library-strip>a{margin-left:45px}}
+</style>
 </head>
 <body>
   
@@ -246,12 +275,14 @@
     <p class="search-hint">Try “peace”, “prayer”, “سَلَام”, or “مَاء”.</p>
     <p id="appStatus" class="status-line" role="status" aria-live="polite"></p>
   </section>
-  <section class="section" style="max-width:1100px;margin:18px auto;padding:0 16px">
-    <a href="./resource-library.html" class="feature-card course-feature" style="display:block;text-decoration:none">
-      <span class="feature-icon">📚</span><h2>Extra Arabic Resource Library</h2>
-      <p>Explore additional vocabulary, grammar, conversations, reading passages and Premium study topics.</p>
-      <strong>Open resource library →</strong>
-    </a>
+  <section class="ald-welcome section" aria-label="Welcome to Arabic Learning">
+    <div class="ald-welcome-mark" aria-hidden="true">بِ</div>
+    <div class="ald-welcome-copy">
+      <p class="eyebrow">A PLACE TO LEARN, PRACTISE AND GROW</p>
+      <h2>Arabic opens a world of knowledge.</h2>
+      <p>Build your understanding step by step through useful words, guided lessons, listening practice and carefully organised learning resources.</p>
+      <div class="ald-welcome-points"><span>Learn with purpose</span><span>Practise consistently</span><span>Grow with confidence</span></div>
+    </div>
   </section>
   <section id="promoPanels" class="promo-panels" aria-label="Lifetime access and website support">
     <article id="lifetimePromo" class="promo-panel" aria-labelledby="lifetimePromoTitle">
@@ -290,17 +321,30 @@
     <article id="dailyWord" class="daily-card"></article>
   </section>
 
-  <!-- New video launcher: placed before the feature cards, preserving the resource library's position. -->
-  <section class="section video-learning-launch">
-    <a href="./arabic-video-library.html" class="feature-card course-feature video-launch-card">
-      <img class="video-launch-banner" src="./arabic-video-banner.png" alt="Arabic Video Learning" loading="lazy" decoding="async">
-      <div class="video-launch-copy">
-        <span class="feature-icon">🎥</span>
+  <section class="ald-learning-pair section" aria-label="Featured Arabic learning programmes">
+    <a href="./arabic-video-library.html" class="ald-program-card ald-video-card">
+      <img src="./arabic-video-banner.png" alt="Arabic study desk with books and listening headphones" loading="lazy" decoding="async">
+      <div class="ald-program-copy">
+        <span class="ald-program-kicker">30 NUMBERED VIDEOS</span>
         <h2>30 Arabic Video Lessons</h2>
-        <p>Start from the alphabet and progress toward more advanced Arabic listening and conversations. Numbered lessons from beginner to advanced.</p>
-        <strong>Open Video Learning →</strong>
+        <p>Start from the alphabet and progress to more advanced Arabic listening and conversations.</p>
+        <strong>Open Video Learning <span aria-hidden="true">→</span></strong>
       </div>
     </a>
+    <a href="./arabic-academy.html" class="ald-program-card ald-academy-card">
+      <img src="./arabic-academy-classroom.jpg" alt="Arabic teacher guiding learners in a classroom" loading="lazy" decoding="async">
+      <div class="ald-program-copy">
+        <span class="ald-program-kicker">SEMESTER ONE · 20 LESSONS</span>
+        <h2>Arabic Learning Academy</h2>
+        <p>Follow scheduled Modern Standard Arabic video classes. Lessons unlock on their dates and stay open for revision.</p>
+        <strong>Explore the Academy <span aria-hidden="true">→</span></strong>
+      </div>
+    </a>
+  </section>
+  <section class="ald-library-strip section" aria-label="Extra Arabic Resource Library">
+    <div class="ald-library-icon" aria-hidden="true">▤</div>
+    <div class="ald-library-copy"><p class="eyebrow">KEEP EXPLORING</p><h2>Extra Arabic Resource Library</h2><p>Browse vocabulary, grammar, reading passages and additional study materials.</p></div>
+    <a href="./resource-library.html">Browse Library <span aria-hidden="true">→</span></a>
   </section>
 
   <section class="section">
@@ -317,7 +361,7 @@
       </a>
       <!-- Major learning destinations remain above the green cartoon feature cards. -->
       <a class="feature-card course-feature" href="./learning-center.html" aria-label="Open the structured Arabic learning path"><img class="feature-art" src="./learning-path-photo.jpg" alt="" loading="lazy" decoding="async"><div class="feature-copy"><span class="feature-icon">🧭</span><strong>Structured Learning Path</strong><small>Step-by-step reading, grammar, vocabulary and conversation lessons</small></div><span class="card-arrow">↗</span></a>
-      <a class="feature-card course-feature" href="./academy.html" aria-label="Open the Arabic Learning Academy"><img class="feature-art" src="./academy-photo.jpg" alt="" loading="lazy" decoding="async"><div class="feature-copy"><span class="feature-icon">🌟</span><strong>Arabic Learning Academy</strong><small>Vocabulary trainer, daily challenges, conversations, reading and learning progress</small></div><span class="card-arrow">↗</span></a>
+      <a class="feature-card course-feature" href="./academy.html" aria-label="Open the Arabic Practice Studio"><img class="feature-art" src="./academy-photo.jpg" alt="" loading="lazy" decoding="async"><div class="feature-copy"><span class="feature-icon">🌟</span><strong>Arabic Practice Studio</strong><small>Vocabulary trainer, daily challenges, conversations, reading and learning progress</small></div><span class="card-arrow">↗</span></a>
       <a class="feature-card course-feature" href="./conversation-academy.html" aria-label="Open Arabic Conversation Academy"><img class="feature-art" src="./conversation-academy-hero.png" alt="Arabic Conversation Academy" loading="lazy" decoding="async"><div class="feature-copy"><span class="feature-icon">💬</span><strong>Arabic Conversation Academy</strong><small>Practise Arabic conversations, listening, speaking and quizzes with Tutor Takiyudeen.</small></div><span class="card-arrow">↗</span></a>
       <a class="feature-card course-feature" href="./islamic-knowledge.html" aria-label="Open Islamic Knowledge and Guidance mini lessons and structured courses"><img class="feature-art" src="./islamic-knowledge-photo.jpg" alt="" loading="lazy" decoding="async"><div class="feature-copy"><span class="feature-icon">☾</span><strong>Islamic Knowledge &amp; Guidance</strong><small>Mini lessons and structured courses on authentic duas, hadith, and stories of the Prophets</small></div><span class="card-arrow">↗</span></a>
       <a class="feature-card course-feature" href="./intelligence.html" aria-label="Open Arabic Intelligence Centre"><img class="feature-art" src="./intelligence-photo.jpg" alt="" loading="lazy" decoding="async"><div class="feature-copy"><span class="feature-icon">✦</span><strong>Arabic Intelligence Centre</strong><small>Open the organised learning hub for vocabulary, grammar, listening, reading and exams</small></div><span class="card-arrow">↗</span></a>

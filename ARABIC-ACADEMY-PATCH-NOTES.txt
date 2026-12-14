@@ -1,0 +1,33 @@
+ARABIC LEARNING ACADEMY — PATCH NOTES
+======================================
+
+Files in this package are a focused patch for the existing repository.
+
+HOMEPAGE
+- learn.html: replaces the old oversized resource-library placement with a compact editorial welcome panel; adds two matching, side-by-side programme cards; moves the resource library into a compact strip beneath them.
+- Existing support, lifetime-access/premium promo, stats, lower feature cards, bottom navigation, and existing lesson sections are retained.
+- The former self-paced academy link is labelled "Arabic Practice Studio" to distinguish it from the new scheduled Arabic Learning Academy.
+
+NEW SCHEDULED ACADEMY
+- arabic-academy.html / .css / .js: new Semester One page.
+- arabic-academy-lessons.json: 20-lesson curriculum, release dates, summaries, learning objectives, vocabulary and practice tasks.
+- Lessons 01–03 are immediately available.
+- Lessons 04–20 unlock individually on the published dates, following Saturday, Sunday and Wednesday.
+- Once a lesson is released, it remains available. Marking it studied does not lock it again.
+- Progress is saved in the learner's browser on that device.
+- Date checks use Africa/Accra local date to align the schedule with Ghana.
+
+VIDEO SOURCES
+- The first three lessons and a number of later lessons use selected public YouTube videos from Learn Modern Standard Arabic (Learning Arabic With Angela).
+- The creator's own course page is a useful reference for the first 12 intermediate conversation lessons:
+  https://www.learningarabicwithangela.com/post/master-arabic-with-the-intermediate-conversation-course
+- Eighteen lessons currently have selected YouTube video IDs. Lessons 16 (Health, Wellbeing and Asking for Help) and 19 (Giving Opinions and Explaining Reasons) have complete objectives, vocabulary and practice tasks, but their final video selections remain pending review. Add a verified video ID in arabic-academy-lessons.json before each scheduled release date.
+- The website embeds YouTube videos; it does not download or rehost them.
+
+IMAGE ASSETS
+- arabic-video-banner.png: refreshed landscape image for the existing 30-video card.
+- arabic-academy-classroom.jpg: classroom image for the new Academy card and hero.
+
+IMPORTANT
+- This patch does not modify Supabase configuration, payment processing, premium membership logic, Edge Functions, support flows, or existing 30-video lesson files.
+- The scheduled unlock is a front-end date check. It is designed for learner-facing release scheduling, not as a secure access-control mechanism against someone deliberately changing browser data or device time.
