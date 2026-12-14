@@ -3,5 +3,98 @@
 :root{--green:#12372a;--deep:#0b2119;--gold:#e3c47c;--paper:#f5f5ee;--ink:#17251e;--muted:#68766e;--line:#dce5dc}*{box-sizing:border-box}body{margin:0;padding:22px;background:radial-gradient(circle at top right,#e9e1c9 0,transparent 34%),var(--paper);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}main{width:min(100%,850px);margin:24px auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.top a{color:var(--green);font-weight:700}.hero{background:linear-gradient(135deg,var(--deep),#1d6045);color:#fff;border-radius:26px;padding:clamp(24px,6vw,48px);box-shadow:0 20px 55px #12372a22}.eyebrow{color:var(--gold);font-size:.78rem;letter-spacing:.14em;font-weight:800}.hero h1{font-size:clamp(2rem,7vw,3.5rem);line-height:1.05;margin:10px 0}.hero p{color:#e7eee8;line-height:1.7;max-width:650px}.price{font-size:clamp(2.8rem,9vw,4.5rem);font-weight:850;color:var(--gold);margin:16px 0 2px}.once{color:#f5f1e4;font-weight:700}.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:22px 0}.feature{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;line-height:1.5}.feature strong{display:block;color:var(--green);margin-bottom:4px}.primary,.secondary{display:inline-flex;justify-content:center;align-items:center;text-decoration:none;border:0;border-radius:12px;padding:14px 20px;font:inherit;font-weight:800;cursor:pointer}.primary{background:var(--gold);color:var(--deep);width:100%;margin-top:16px}.secondary{background:#fff;color:var(--green);border:1px solid var(--line)}button:disabled{opacity:.6;cursor:wait}.status{padding:14px 16px;border:1px solid var(--line);background:#fff;border-radius:12px;margin:18px 0;line-height:1.6;overflow-wrap:anywhere}.status.error{border-color:#d99;color:#8b211b}.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}.foot{color:var(--muted);text-align:center;line-height:1.7;margin:25px 0}@media(max-width:520px){.actions{grid-template-columns:1fr}.top{align-items:flex-start}}
 </style></head><body><main><nav class="top"><a href="./learn.html">← Back to learning</a><a href="./profile.html">My profile</a></nav><section class="hero"><div class="eyebrow">ONE PAYMENT · LIFETIME ACCESS</div><h1>Learn Arabic without a subscription.</h1><p>Unlock the major Premium learning resources with one payment. No monthly renewal and no yearly renewal.</p><div class="price">GH₵15</div><div class="once">One-time payment · Lifetime Premium</div><button class="primary" id="buyLifetime" type="button" disabled>Unlock Lifetime Premium</button></section><div id="status" class="status" role="status" aria-live="polite">Checking your account…</div><section class="features"><article class="feature"><strong>🎥 Video learning</strong>Access the Premium video lessons and structured learning resources.</article><article class="feature"><strong>🎓 Courses & certificates</strong>Continue the advanced course, examination and certificate journey.</article><article class="feature"><strong>🗣️ Advanced conversation</strong>Unlock the extended conversation academy and advanced lessons.</article><article class="feature"><strong>📈 Learning progress</strong>Use the available progress and achievement features as you study.</article></section><section class="actions"><a class="secondary" href="./support.html">Support the website</a><a class="secondary" href="./certificate.html">Open Certificate Centre</a><a class="secondary" href="./refund-policy.html">Refund information</a></section><section class="feature" style="margin-top:16px"><strong>Already have monthly or yearly Premium?</strong>Your existing membership remains valid until its recorded expiry. You do not need to pay again while it is active. Lifetime Premium is an optional new purchase.</section><p class="foot">Payments are verified by Paystack and the website before Premium access is activated. <a href="./terms.html">Terms</a> · <a href="./privacy.html">Privacy</a></p></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./config.js"></script><script src="./auth-gate.js"></script><script>
-(()=>{const status=document.getElementById('status'),button=document.getElementById('buyLifetime');const show=(m,e=false)=>{status.textContent=m;status.classList.toggle('error',e)};if(!window.supabase||!window.SUPABASE_URL||!window.SUPABASE_PUBLISHABLE_KEY){show('Account service unavailable. Check your connection and config.js.',true);return;}const client=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY,{auth:{storage:window.localStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});let busy=false;async function account(){button.disabled=true;const {data,error}=await client.auth.getUser();if(error||!data.user){show('Please log in before purchasing Lifetime Premium.',true);return;}const {data:p}=await client.from('profiles').select('membership,premium_until,premium_lifetime').eq('id',data.user.id).maybeSingle();if(p?.membership==='premium'&&(p.premium_lifetime||(!p.premium_lifetime&&p.premium_until&&new Date(p.premium_until)>Date.now()))){show(p.premium_lifetime?'Your Lifetime Premium membership is already active.':'Your existing Premium membership is active. You can choose lifetime access later if you wish.');if(p.premium_lifetime)button.disabled=true;}else show('Signed in as '+(data.user.email||'your account')+'. Lifetime Premium is ready.');button.disabled=false;}async function purchase(){if(busy)return;busy=true;button.disabled=true;show('Preparing secure checkout…');try{const {data:userData,error:userError}=await client.auth.getUser();if(userError||!userData.user)throw new Error('Please log in again.');const {data,error}=await client.functions.invoke('rapid-handler',{body:{action:'initialize',plan:'lifetime'}});if(error)throw new Error(error.message||'Payment service unavailable.');if(data?.error)throw new Error(data.error);if(!data?.authorization_url)throw new Error('No Paystack checkout link was returned.');location.href=data.authorization_url;}catch(e){show('Payment could not start: '+(e.message||'Please try again.'),true);busy=false;button.disabled=false;}}button.addEventListener('click',purchase);account().catch(()=>show('Could not check your account. Refresh and try again.',true));})();
+(()=>{
+  const status=document.getElementById('status');
+  const button=document.getElementById('buyLifetime');
+  const hero=document.querySelector('.hero');
+  const show=(message,isError=false)=>{
+    status.textContent=message;
+    status.classList.toggle('error',isError);
+  };
+  const activeMessage=document.createElement('section');
+  activeMessage.className='feature';
+  activeMessage.style.marginTop='18px';
+  activeMessage.hidden=true;
+  activeMessage.innerHTML='<strong>⭐ Premium membership active</strong><p style="margin:6px 0 0">Your Premium access is already active. You do not need to purchase Lifetime Premium again. Your existing access remains available.</p>';
+  hero.insertAdjacentElement('afterend',activeMessage);
+
+  if(!window.supabase||!window.SUPABASE_URL||!window.SUPABASE_PUBLISHABLE_KEY){
+    button.disabled=true;
+    show('Account service unavailable. Please refresh and try again.',true);
+    return;
+  }
+
+  const client=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY,{
+    auth:{storage:window.localStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+  });
+  let busy=false;
+  let accountIsPremium=false;
+
+  function isActivePremium(profile){
+    if(!profile)return false;
+    const membership=String(profile.membership||'').trim().toLowerCase();
+    if(profile.premium_lifetime===true)return true;
+    const expiry=profile.premium_until?new Date(profile.premium_until):null;
+    return membership==='premium'&&Boolean(expiry&&!Number.isNaN(expiry.getTime())&&expiry.getTime()>Date.now());
+  }
+
+  async function account(){
+    button.disabled=true;
+    const {data,error}=await client.auth.getUser();
+    if(error)throw error;
+    if(!data.user){
+      show('Please log in before purchasing Lifetime Premium.',true);
+      button.disabled=false;
+      return;
+    }
+
+    const {data:profile,error:profileError}=await client
+      .from('profiles')
+      .select('membership,premium_until,premium_lifetime')
+      .eq('id',data.user.id)
+      .maybeSingle();
+    if(profileError)throw profileError;
+
+    accountIsPremium=isActivePremium(profile);
+    if(accountIsPremium){
+      hero.hidden=true;
+      activeMessage.hidden=false;
+      button.hidden=true;
+      show('Your existing Premium membership has been confirmed.');
+    }else{
+      hero.hidden=false;
+      activeMessage.hidden=true;
+      button.hidden=false;
+      button.disabled=false;
+      show('Signed in as '+(data.user.email||'your account')+'. Lifetime Premium is available.');
+    }
+  }
+
+  async function purchase(){
+    if(busy||accountIsPremium)return;
+    busy=true;
+    button.disabled=true;
+    show('Preparing secure checkout…');
+    try{
+      const {data:userData,error:userError}=await client.auth.getUser();
+      if(userError||!userData.user)throw new Error('Please log in again.');
+      const {data,error}=await client.functions.invoke('rapid-handler',{body:{action:'initialize',plan:'lifetime'}});
+      if(error)throw new Error(error.message||'Payment service unavailable.');
+      if(data?.error)throw new Error(data.error);
+      if(!data?.authorization_url)throw new Error('No Paystack checkout link was returned.');
+      location.href=data.authorization_url;
+    }catch(error){
+      show('Payment could not start: '+(error.message||'Please try again.'),true);
+      busy=false;
+      button.disabled=false;
+    }
+  }
+
+  button.addEventListener('click',purchase);
+  account().catch(error=>{
+    console.error('Premium membership check failed:',error);
+    button.disabled=true;
+    show('We could not verify your membership. Your payment options are temporarily hidden for safety. Refresh or contact support if this continues.',true);
+  });
+})();
 </script></body></html>

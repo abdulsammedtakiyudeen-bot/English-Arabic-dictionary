@@ -2,19 +2,37 @@
   'use strict';
   const lifetimePanel = document.getElementById('lifetimePromo');
   const adSlots = [...document.querySelectorAll('.ad-slot')];
-  if (!lifetimePanel) return;
+  const premiumNav = document.querySelector('a.nav-item[href="./premium.html"]');
+
+  // Avoid briefly showing a purchase offer while membership is being checked.
+  if (lifetimePanel) lifetimePanel.hidden = true;
 
   function setAdVisibility(isPremium) {
-    // Preserve the existing ad-placeholder visibility behaviour.
     adSlots.forEach(slot => { slot.hidden = Boolean(isPremium); });
   }
 
-  // Guests and free members can see Lifetime Access. The Support panel is
-  // deliberately outside this check, so it remains visible to every member.
-  lifetimePanel.hidden = false;
-  setAdVisibility(false);
+  function setPremiumNavigation(isPremium) {
+    if (!premiumNav) return;
+    premiumNav.hidden = Boolean(isPremium);
+    if (isPremium) premiumNav.setAttribute('aria-hidden', 'true');
+    else premiumNav.removeAttribute('aria-hidden');
+  }
 
-  if (!window.supabase || !window.SUPABASE_URL || !window.SUPABASE_PUBLISHABLE_KEY) return;
+  function isActivePremium(profile) {
+    if (!profile) return false;
+    const membership = String(profile.membership || '').trim().toLowerCase();
+    if (profile.premium_lifetime === true) return true;
+    const expiry = profile.premium_until ? new Date(profile.premium_until) : null;
+    return membership === 'premium' && Boolean(
+      expiry && !Number.isNaN(expiry.getTime()) && expiry.getTime() > Date.now()
+    );
+  }
+
+  if (!window.supabase || !window.SUPABASE_URL || !window.SUPABASE_PUBLISHABLE_KEY) {
+    // If account status cannot be checked, do not display an upgrade offer.
+    setPremiumNavigation(false);
+    return;
+  }
 
   try {
     const client = window.supabase.createClient(
@@ -25,8 +43,11 @@
 
     async function updatePromotion() {
       const { data: { user }, error: authError } = await client.auth.getUser();
-      if (authError || !user) {
-        lifetimePanel.hidden = false;
+      if (authError) return; // Keep offer hidden if account status is uncertain.
+
+      if (!user) {
+        if (lifetimePanel) lifetimePanel.hidden = false;
+        setPremiumNavigation(false);
         setAdVisibility(false);
         return;
       }
@@ -37,28 +58,18 @@
         .eq('id', user.id)
         .maybeSingle();
 
-      if (error || !profile) {
-        // If membership cannot be confirmed, avoid showing a purchase prompt.
-        lifetimePanel.hidden = true;
-        return;
-      }
+      if (error) return; // Fail closed: never show an upgrade offer on a failed check.
 
-      const membership = String(profile.membership || 'free').toLowerCase();
-      const expiry = profile.premium_until ? new Date(profile.premium_until) : null;
-      const activePremium = membership === 'premium' && (
-        profile.premium_lifetime === true ||
-        (expiry && !Number.isNaN(expiry.getTime()) && expiry.getTime() > Date.now())
-      );
-
-      lifetimePanel.hidden = Boolean(activePremium);
-      setAdVisibility(Boolean(activePremium));
+      const activePremium = isActivePremium(profile);
+      if (lifetimePanel) lifetimePanel.hidden = activePremium;
+      setPremiumNavigation(activePremium);
+      setAdVisibility(activePremium);
     }
 
     updatePromotion().catch(() => {
-      // Keep the support panel available; hide purchase prompt if status is unknown.
-      lifetimePanel.hidden = true;
+      // Keep the purchase offer hidden until membership can be verified.
     });
   } catch {
-    lifetimePanel.hidden = true;
+    // Keep the purchase offer hidden if Supabase cannot initialise.
   }
 })();
