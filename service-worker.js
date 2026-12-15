@@ -1,6 +1,6 @@
-const CACHE_NAME = "iald-v25-academy-loading";
+const CACHE_NAME = "iald-v26-install-prompt";
 const CORE_ASSETS = [
-  "./", "./index.html", "./learn.html", "./conversation-academy.html",
+  "./", "./index.html", "./learn.html", "./intro.html", "./conversation-academy.html",
   "./conversation-academy.css", "./conversation-academy.js",
   "./conversation-lessons.json",
   "./islamic-knowledge.html", "./knowledge-desert.svg", "./ark-waters.svg",
@@ -50,22 +50,15 @@ self.addEventListener("fetch", event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     const cached = await cache.match(request);
-
     const refresh = fetch(request, {cache:"no-store"}).then(response => {
-      if (response && response.ok) {
-        cache.put(request, response.clone()).catch(() => {});
-      }
+      if (response && response.ok) cache.put(request, response.clone()).catch(() => {});
       return response;
     });
 
-    // Cached scripts, styles, lesson data and images appear immediately.
     if (cached && request.mode !== "navigate") {
       event.waitUntil(refresh.then(() => undefined).catch(() => undefined));
       return cached;
     }
-
-    // Prefer the latest page, but do not leave a returning visitor waiting
-    // indefinitely when the connection is slow.
     if (request.mode === "navigate" && cached) {
       const quickNetwork = await Promise.race([
         refresh,
@@ -75,7 +68,6 @@ self.addEventListener("fetch", event => {
       refresh.catch(() => {});
       return cached;
     }
-
     try {
       return await refresh;
     } catch (_) {

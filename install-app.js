@@ -1,33 +1,50 @@
 (() => {
   'use strict';
 
-  const INSTALLED_KEY = 'ald_pwa_installed_v2';
-  const DISMISSED_KEY = 'ald_install_bar_dismissed_v2';
+  const INSTALLED_KEY = 'ald_pwa_installed_v3';
   const isStandalone = () =>
     window.matchMedia('(display-mode: standalone)').matches ||
     window.matchMedia('(display-mode: fullscreen)').matches ||
     window.navigator.standalone === true;
 
-  const readFlag = key => {
-    try { return localStorage.getItem(key) === '1'; } catch { return false; }
-  };
   const writeFlag = key => {
     try { localStorage.setItem(key, '1'); } catch {}
   };
+
+  // Remove the older inline banner on learn.html so visitors see one prompt only.
+  const removeLegacyBanner = () => {
+    document.getElementById('ald-install-bar')?.remove();
+  };
+  removeLegacyBanner();
 
   if (isStandalone()) {
     writeFlag(INSTALLED_KEY);
     return;
   }
-  if (readFlag(INSTALLED_KEY) || readFlag(DISMISSED_KEY)) return;
 
   let deferredPrompt = null;
-  let banner, help;
+  let banner = null;
+  let help = null;
 
   function hideBanner(installed = false) {
     if (installed) writeFlag(INSTALLED_KEY);
     if (banner) banner.hidden = true;
     document.body.classList.remove('has-install-banner');
+  }
+
+  function showInstallHelp() {
+    if (!help) return;
+    const ua = navigator.userAgent;
+    const isiOS = /iphone|ipad|ipod/i.test(ua);
+    const isAndroid = /android/i.test(ua);
+    if (isiOS) {
+      help.textContent = 'To install on iPhone or iPad: open this page in Safari, tap Share, choose “Add to Home Screen”, then confirm.';
+    } else if (isAndroid) {
+      help.textContent = 'To install on Android: open your browser menu (⋮), then choose “Install app” or “Add to Home screen”. If you do not see the option, try Chrome and make sure the page has finished loading.';
+    } else {
+      help.textContent = 'To install: open your browser menu and choose “Install app” or “Add to Home screen”, if your browser offers that option.';
+    }
+    help.classList.add('is-open');
   }
 
   function createBanner() {
@@ -40,47 +57,34 @@
         <span class="ald-install-logo" aria-hidden="true">بِ</span>
         <div class="ald-install-copy">
           <strong>Install Arabic Learning Dictionary</strong>
-          <span>Enjoy a quicker, app-like learning experience.</span>
+          <span>Keep learning with a quicker, app-like experience.</span>
         </div>
         <button class="ald-install-button" id="aldInstallAction" type="button">↓ Install App</button>
-        <button class="ald-install-close" id="aldInstallClose" type="button" aria-label="Dismiss installation banner">×</button>
+        <button class="ald-install-close" id="aldInstallClose" type="button" aria-label="Hide installation banner">×</button>
       </div>
       <div class="ald-install-help" id="aldInstallHelp" role="status" aria-live="polite"></div>`;
     document.body.prepend(banner);
     help = banner.querySelector('#aldInstallHelp');
     document.body.classList.add('has-install-banner');
 
-    banner.querySelector('#aldInstallClose').addEventListener('click', () => {
-      writeFlag(DISMISSED_KEY);
-      hideBanner(false);
-    });
-
+    banner.querySelector('#aldInstallClose').addEventListener('click', () => hideBanner(false));
     banner.querySelector('#aldInstallAction').addEventListener('click', async () => {
-      if (deferredPrompt) {
-        try {
-          deferredPrompt.prompt();
-          const choice = await deferredPrompt.userChoice;
-          if (choice && choice.outcome === 'accepted') {
-            hideBanner(true);
-          }
-        } catch {
-          showInstallHelp();
-        } finally {
-          deferredPrompt = null;
-        }
-      } else {
+      if (!deferredPrompt) {
+        showInstallHelp();
+        return;
+      }
+      const promptEvent = deferredPrompt;
+      deferredPrompt = null;
+      try {
+        await promptEvent.prompt();
+        const choice = await promptEvent.userChoice;
+        if (!choice || choice.outcome !== 'accepted') showInstallHelp();
+        // Do not mark as installed here. The appinstalled event or standalone
+        // display-mode check is the confirmation that installation completed.
+      } catch {
         showInstallHelp();
       }
     });
-  }
-
-  function showInstallHelp() {
-    if (!help) return;
-    const isiOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    help.textContent = isiOS
-      ? 'To install: tap the Share button in Safari, choose “Add to Home Screen”, then confirm.'
-      : 'To install: open your browser menu (⋮) and choose “Install app” or “Add to Home screen”. The exact wording depends on your browser.';
-    help.classList.toggle('is-open');
   }
 
   window.addEventListener('beforeinstallprompt', event => {
