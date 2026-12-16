@@ -1,0 +1,32 @@
+LEARN.HTML — MAKE THESE TWO FOCUSED EDITS
+
+1) In the existing <style> block in the <head>, insert this CSS immediately before its closing </style> tag:
+
+/* Bottom display-area video advert. Keep it separate from lesson audio. */
+.ald-ad-video-wrap{width:min(100% - 28px,460px);margin:18px auto 24px;padding:14px;border:1px solid rgba(216,182,106,.35);border-radius:18px;background:var(--card,#fff);box-shadow:var(--shadow,0 8px 24px #00000012);text-align:center}
+.ald-ad-video-wrap .ald-ad-video-label{margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:1.2px;color:var(--muted,#69766e)}
+.ald-ad-video{display:block;width:100%;max-height:620px;aspect-ratio:9/16;object-fit:contain;background:#07130e;border-radius:12px}
+@media(max-width:520px){.ald-ad-video-wrap{width:calc(100% - 28px);padding:10px}.ald-ad-video{max-height:70vh}}
+
+2) Find this existing line near the end of <main>:
+
+<section class="ad-slot" aria-label="Advertisement placeholder"><span>ADVERTISEMENT AREA</span><p>No external advertising code is active in this version.</p></section>
+
+Replace ONLY that line with:
+
+<section class="ald-ad-video-wrap" aria-label="Advertisement video">
+  <p class="ald-ad-video-label">ADVERTISEMENT</p>
+  <video
+    class="ald-ad-video"
+    src="./67480.mp4"
+    autoplay
+    muted
+    loop
+    playsinline
+    controls
+    preload="metadata"
+    aria-label="Advertisement video. Starts muted; use the video controls to turn sound on."
+  ></video>
+</section>
+
+Do not change any other content in learn.html.

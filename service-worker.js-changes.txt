@@ -1,0 +1,18 @@
+SERVICE-WORKER.JS — MAKE THESE TWO FOCUSED EDITS
+
+1) Change:
+const CACHE_NAME = "iald-v26-install-prompt";
+
+To:
+const CACHE_NAME = "iald-v27-ad-video";
+
+2) At the end of CORE_ASSETS, change:
+"./install-app.css", "./about.html", "./contact.html", "./privacy.html", "./terms.html"
+];
+
+To:
+"./install-app.css", "./about.html", "./contact.html", "./privacy.html", "./terms.html",
+"./67480.mp4"
+];
+
+Do not change any other service-worker logic.
