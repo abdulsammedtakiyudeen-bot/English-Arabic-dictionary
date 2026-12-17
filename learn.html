@@ -50,6 +50,43 @@
     .ald-welcome-copy .eyebrow{color:#e2c477;margin-bottom:5px}
     .ald-welcome-copy h2{font-size:clamp(20px,4vw,28px);line-height:1.18;margin:0 0 7px;color:#fff}
     .ald-welcome-copy>p:not(.eyebrow){font-size:13px;line-height:1.6;color:#d4e1d8;margin:0;max-width:760px}
+    .ald-ad-video-wrap {
+  width: min(calc(100% - 28px), 460px);
+  margin: 18px auto 24px;
+  padding: 14px;
+  border: 1px solid rgba(216,182,106,.35);
+  border-radius: 18px;
+  background: var(--card,#fff);
+  text-align: center;
+}
+
+.ald-ad-video-label {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.ald-ad-video {
+  display: block;
+  width: 100%;
+  max-height: 620px;
+  aspect-ratio: 9/16;
+  object-fit: contain;
+  background: #07130e;
+  border-radius: 12px;
+}
+
+@media(max-width:520px) {
+  .ald-ad-video-wrap {
+    width: calc(100% - 28px);
+    padding: 10px;
+  }
+
+  .ald-ad-video {
+    max-height: 70vh;
+  }
+}
     .ald-welcome-points{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
     .ald-welcome-points span{font-size:10px;color:#f0d99b;border:1px solid rgba(216,182,106,.32);border-radius:99px;padding:6px 9px;background:#ffffff08}
     .ald-learning-pair{max-width:1100px;margin:20px auto;padding:0 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -384,7 +421,20 @@
     <span class="about-symbol" lang="ar" dir="rtl">بِسْمِ اللَّهِ</span>
     <div><h2>Learn with care</h2><p>Translations are learning aids. Arabic words can carry different meanings depending on context. For Qur'anic interpretation and religious rulings, consult reliable tafsir and qualified teachers.</p><small>Created by <strong>Dev. Takiyudeen</strong></small></div>
   </section>
-  <section class="ad-slot" aria-label="Advertisement placeholder"><span>ADVERTISEMENT AREA</span><p>No external advertising code is active in this version.</p></section>
+  <section class="ald-ad-video-wrap" aria-label="Advertisement video">
+  <p class="ald-ad-video-label">ADVERTISEMENT</p>
+
+  <video
+    class="ald-ad-video"
+    src="./67480.mp4"
+    autoplay
+    muted
+    loop
+    playsinline
+    controls
+    preload="metadata"
+  ></video>
+  </section>
 </main>
   <div id="takiyudeen-root"></div>
 <nav class="bottom-nav" aria-label="Main navigation">
